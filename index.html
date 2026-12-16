@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il Villaggio Incantato di Natale · Missione Ortografia</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --pine-dark:#0d2922;
+  --pine:#164538;
+  --pine-light:#22614f;
+  --cranberry:#a62639;
+  --cranberry-dark:#7d1a29;
+  --gold:#f5cf74;
+  --gold-soft:#ffe9b0;
+  --cream:#fffcf5;
+  --ink:#17342b;
+  --snow:#eef7f5;
+}
+body{
+  margin:0;
+  color:#fff;
+  font:18px/1.55 Verdana,Arial,sans-serif;
+  min-height:100vh;
+  background-color:var(--pine-dark);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(245,207,116,.18) 0, transparent 32%),
+    radial-gradient(circle at 84% 18%, rgba(166,38,57,.24) 0, transparent 36%),
+    radial-gradient(circle at 50% 0%, #1d5847 0%, #0d2922 72%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 2px, transparent 2px 24px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.03) 0 2px, transparent 2px 24px);
+  position:relative;
+  overflow-x:hidden;
+}
+/* Texture natalizia: neve soffice sullo sfondo */
+.snow-layer{
+  pointer-events:none;
+  position:fixed;
+  inset:0;
+  z-index:0;
+  background-image:
+    radial-gradient(3px 3px at 12% 18%, rgba(255,255,255,.65) 50%, transparent 55%),
+    radial-gradient(2px 2px at 28% 64%, rgba(255,255,255,.55) 50%, transparent 55%),
+    radial-gradient(3px 3px at 47% 28%, rgba(255,255,255,.6) 50%, transparent 55%),
+    radial-gradient(2px 2px at 66% 74%, rgba(255,255,255,.5) 50%, transparent 55%),
+    radial-gradient(3.5px 3.5px at 82% 22%, rgba(255,255,255,.65) 50%, transparent 55%),
+    radial-gradient(2px 2px at 91% 58%, rgba(255,255,255,.45) 50%, transparent 55%),
+    radial-gradient(2.5px 2.5px at 36% 88%, rgba(255,255,255,.55) 50%, transparent 55%),
+    radial-gradient(2px 2px at 74% 42%, rgba(255,255,255,.5) 50%, transparent 55%);
+  background-size:320px 320px;
+  animation:snowfall 22s linear infinite;
+  opacity:.7;
+}
+@keyframes snowfall{
+  0%{background-position:0 0}
+  100%{background-position:120px 640px}
+}
+@media (prefers-reduced-motion:reduce){
+  .snow-layer{animation:none}
+}
+main{
+  position:relative;
+  z-index:1;
+  max-width:1020px;
+  margin:auto;
+  padding:24px;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  background:rgba(13,41,34,.75);
+  border:1px solid rgba(245,207,116,.35);
+  border-radius:16px;
+  padding:12px 18px;
+  backdrop-filter:blur(4px);
+}
+.brand{
+  font-weight:bold;
+  letter-spacing:.4px;
+  color:var(--gold-soft);
+}
+h1{
+  font-size:clamp(26px,4.8vw,44px);
+  line-height:1.15;
+  margin:14px 0;
+  color:var(--cranberry);
+}
+h2{
+  font-size:clamp(21px,3vw,26px);
+  margin:8px 0;
+  color:var(--ink);
+}
+button,input,select{font:inherit}
+button{
+  cursor:pointer;
+  border:2px solid transparent;
+  border-radius:12px;
+  padding:12px 18px;
+  font-weight:bold;
+  background:var(--gold);
+  color:#2b1b0a;
+  transition:transform .08s ease, background .15s ease, border-color .15s ease;
+}
+button:hover:not(:disabled){transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:4px solid #1b88d8;
+  outline-offset:3px;
+}
+button:disabled{opacity:.5;cursor:default;transform:none}
+.secondary{background:#e7f0ec;color:#153d32;border-color:#c6dad2}
+.festive-btn{background:var(--cranberry);color:#fff}
+.festive-btn:hover:not(:disabled){background:var(--cranberry-dark)}
+
+/* Pannello principale con cornice natalizia */
+.panel{
+  background:var(--cream);
+  color:var(--ink);
+  border-radius:24px;
+  padding:clamp(20px,4vw,38px);
+  box-shadow:0 16px 40px rgba(0,0,0,.38);
+  margin:20px 0;
+  position:relative;
+  border:3px solid rgba(245,207,116,.65);
+  overflow:hidden;
+}
+.panel::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:10px;
+  background:repeating-linear-gradient(
+    -45deg,
+    #b8293d 0 14px,
+    #fffcf5 14px 24px,
+    #1f6b52 24px 38px,
+    #f5cf74 38px 46px
+  );
+}
+.voice-box{
+  margin-top:12px;
+  background:rgba(16,49,40,.72);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:14px;
+  padding:10px 14px;
+}
+.voice-box summary{cursor:pointer;font-weight:bold;color:var(--gold-soft)}
+.map{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+  margin:18px 0;
+}
+.tile{
+  text-align:center;
+  background:rgba(19,58,46,.88);
+  border:2px solid #487868;
+  border-radius:14px;
+  padding:9px 4px;
+  font-size:13px;
+  line-height:1.25;
+}
+.tile b{display:block;font-size:24px;margin-bottom:2px}
+.active{
+  border-color:var(--gold);
+  background:linear-gradient(180deg,#8f2435,#641824);
+  box-shadow:0 0 14px rgba(245,207,116,.35);
+}
+.done{
+  background:#1f5e48;
+  border-color:#78b99f;
+}
+.track{
+  height:13px;
+  background:rgba(9,28,23,.9);
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid rgba(245,207,116,.35);
+}
+.track div{
+  height:100%;
+  background:linear-gradient(90deg,#f5cf74,#e89b44,#d94a59);
+  transition:width .35s ease;
+}
+.story{
+  background:#f1f6f0;
+  border-left:5px solid var(--pine-light);
+  padding:14px 16px;
+  border-radius:12px;
+  margin:14px 0;
+}
+.badge{
+  display:inline-block;
+  background:#fbe8ea;
+  color:var(--cranberry-dark);
+  border:1px solid #eabcc2;
+  border-radius:999px;
+  padding:4px 12px;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+.options{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:12px;
+  margin:18px 0;
+}
+.choice{
+  background:#fff;
+  color:var(--ink);
+  border:2px solid #a8bfb5;
+  min-height:66px;
+  overflow-wrap:anywhere;
+  font-size:19px;
+}
+.choice:hover:not(:disabled){border-color:var(--pine-light);background:#f7fbf9}
+.selected{background:#d8ecff!important;border-color:#236cb5!important}
+.correct{background:#cdeed0!important;border-color:#267e46!important;color:#124524!important}
+.wrong{background:#ffe1d4!important;border-color:#c2522c!important;color:#6c240c!important}
+
+/* Stili per esercizi variati: Sillabe e Completamento */
+.syllable-slot{
+  min-height:64px;
+  padding:12px;
+  border:2px dashed #7aa091;
+  border-radius:14px;
+  background:#f7faf8;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin:14px 0;
+}
+.syllable-pill{
+  background:var(--pine);
+  color:#fff;
+  padding:8px 14px;
+  border-radius:10px;
+  font-weight:bold;
+  font-size:20px;
+  letter-spacing:1px;
+}
+.syllable-bank{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:14px 0;
+}
+.syl-btn{
+  background:#fff;
+  color:var(--ink);
+  border:2px solid #8eb0a2;
+  padding:12px 18px;
+  font-size:20px;
+  min-width:74px;
+}
+.syl-btn.used{opacity:.35;pointer-events:none}
+.fill-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  margin:18px 0;
+  font-size:22px;
+  font-weight:bold;
+}
+input[type=text]{
+  padding:12px 14px;
+  border:2px solid #6e9485;
+  border-radius:12px;
+  max-width:100%;
+  width:320px;
+  background:#fff;
+  color:var(--ink);
+}
+.fill-input{
+  width:210px!important;
+  font-size:22px;
+  font-weight:bold;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+.feedback{
+  min-height:34px;
+  font-weight:bold;
+  margin:14px 0;
+  font-size:18px;
+}
+.keys{
+  letter-spacing:5px;
+  font-weight:bold;
+  color:var(--gold-soft);
+  margin:12px 0 0;
+}
+.hero{text-align:center;font-size:64px;line-height:1.2;margin-top:6px}
+.small{font-size:15px}
+.highlight-word{
+  background:#fff0c7;
+  padding:2px 8px;
+  border-radius:8px;
+  border:1px solid #e7c067;
+}
+label{display:block;margin:10px 0}
+.hidden{display:none}
+footer{font-size:14px;color:#d6e7e0;text-align:center;margin-top:14px}
+
+@media(max-width:700px){
+  main{padding:12px}
+  .map{grid-template-columns:repeat(2,1fr)}
+  .panel{padding:18px}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .snow-layer,header,.voice-box,.map,.track,.keys,footer,button{display:none!important}
+  .panel{box-shadow:none;border:2px solid #888}
+  .panel::before{display:none}
+}
+</style>
+</head>
+<body>
+<div class="snow-layer" aria-hidden="true"></div>
+<main>
+  <header>
+    <span class="brand">🎄 VILLAGGIO DI NATALE · MISSIONE ORTOGRAFIA</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button id="voice" class="secondary" onclick="toggleVoice()">🔊 VOCE: ATTIVA</button>
+      <button id="resetBtn" class="secondary" onclick="confirmRestart()" title="Cancella i progressi e ricomincia">🔄 RICOMINCIA</button>
+    </div>
+  </header>
+
+  <details class="voice-box">
+    <summary>🎙️ SCEGLI LA VOCE DOLCE DELLA GUIDA</summary>
+    <label for="voiceChoice">Voce italiana</label>
+    <select id="voiceChoice" style="max-width:100%;padding:8px;border-radius:8px" onchange="preferredVoice=this.value;saveState();sampleVoice()"></select>
+    <button class="secondary" style="margin-left:6px" onclick="sampleVoice()">🔊 ASCOLTA LA VOCE</button>
+    <p class="small" style="margin:8px 0 0;color:#dfeee8">Vengono scelte automaticamente le voci italiane più dolci, naturali e chiare disponibili sul dispositivo.</p>
+  </details>
+
+  <div class="map" id="map"></div>
+  <div class="track" role="progressbar" aria-label="Tappe completate" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progress">
+    <div id="bar"></div>
+  </div>
+  <p class="keys" id="keys"></p>
+
+  <section class="panel" id="screen"></section>
+
+  <footer>✨ Missione natalizia individuale · Nessun conto alla rovescia · Puoi ascoltare, pensare con calma e riprovare ogni volta che vuoi.</footer>
+</main>
+
+<script>
+const rooms = [
+  {
+    icon:'🪵', name:'LA BAITA DEL FALEGNAME', topic:'GN / NI', key:7,
+    story:'Nel laboratorio di legno, il falegname di Babbo Natale sta intagliando le parole più belle dell’inverno. Aiutalo a scegliere la grafia giusta!',
+    hint:'Ascolta bene il suono: GN è un suono unico e morbido come in falegname e castagna; NI mantiene i due suoni distinti come in condominio e cerimonia.',
+    q:[
+      {type:'choice', prompt:'Il ... prepara le slitte di legno nel bosco.', options:['FALENIAME','FALEGNAME'], ans:1, audio:'falegname'},
+      {type:'choice', prompt:'Un piccolo ... canta sul ramo innevato.', options:['USIGNOLO','USINIOLO'], ans:0, audio:'usignolo'},
+      {type:'intruder', prompt:'TROVA L’INTRUSO: clicca sull’UNICA parola scritta in modo SBAGLIATO.', options:['INGEGNERE','CASTAGNA','CERIMOGNA','CONDOMINIO'], ans:2, audio:'ingegnere, castagna, cerimonia, condominio', explain:'Si scrive CERIMONIA, con NI.'},
+      {type:'choice', prompt:'Nel nostro ... abbiamo acceso le luci di Natale.', options:['CONDOMIGNO','CONDOMINIO'], ans:1, audio:'condominio'},
+      {type:'fill', prompt:'Scrivi la parola che manca (ascolta la voce):', prefix:'L’', suffix:' ha progettato la slitta volante.', ans:'INGEGNERE', audio:'ingegnere', placeholder:'Scrivi qui...'}
+    ]
+  },
+  {
+    icon:'🔔', name:'IL BOSCO DELLE MERAVIGLIE', topic:'GLI / LI', key:3,
+    story:'Tra gli abeti argentati soffia una brezza gelida che confonde GLI e LI. Riporta l’armonia nel bosco!',
+    hint:'GLI ha un suono morbido e avvolgente come in meraviglia e conchiglia; LI è più leggero come in vigilia, milione e petrolio.',
+    q:[
+      {type:'choice', prompt:'Guardare la neve che scende è una vera ...', options:['MERAVILIA','MERAVIGLIA'], ans:1, audio:'meraviglia'},
+      {type:'truefalse', prompt:'La parola evidenziata è scritta CORRETTAMENTE? "Aspettiamo insieme la <span class=\'highlight-word\'>VIGIGLIA</span> di Natale."', ans:false, audio:'vigilia', explain:'Si scrive VIGILIA, con LI.'},
+      {type:'choice', prompt:'Ho trovato una ... perlata nella scatola dei ricordi.', options:['CONCHIGLIA','CONCHILIA'], ans:0, audio:'conchiglia'},
+      {type:'truefalse', prompt:'La parola evidenziata è scritta CORRETTAMENTE? "Nel cielo brillano un <span class=\'highlight-word\'>MILIONE</span> di stelle."', ans:true, audio:'milione', explain:'Esatto! MILIONE si scrive con LI.'},
+      {type:'intruder', prompt:'TROVA L’INTRUSO: clicca sull’UNICA parola scritta in modo SBAGLIATO.', options:['SVEGLIA','PETROGLIO','MERAVIGLIA','VIGILIA'], ans:1, audio:'sveglia, petrolio, meraviglia, vigilia', explain:'Si scrive PETROLIO, con LI.'}
+    ]
+  },
+  {
+    icon:'🥁', name:'LA PIAZZA DEGLI ZAMPOGNARI', topic:'MB / MP', key:9,
+    story:'In piazza risuonano le melodie natalizie, ma qualche nota è stonata. Ripara le parole con MB e MP!',
+    hint:'Ricorda la regola d’oro: davanti alle consonanti P e B si scrive sempre la M, mai la N.',
+    q:[
+      {type:'choice', prompt:'Il musicista suona una dolce ...', options:['ZANPOGNA','ZAMPOGNA'], ans:1, audio:'zampogna'},
+      {type:'fill', prompt:'Completa la parola scrivendo MB oppure MP:', prefix:'LA', suffix:'ADARIO (illumina la sala delle feste)', ans:'MP', audio:'lampadario', placeholder:'MB o MP'},
+      {type:'choice', prompt:'Un forte ... di neve ha coperto i tetti.', options:['TEMPORALE','TENPORALE'], ans:0, audio:'temporale'},
+      {type:'fill', prompt:'Completa la parola scrivendo MB oppure MP:', prefix:'I', suffix:'OTTITO (come un caldo piumino invernale)', ans:'MB', audio:'imbottito', placeholder:'MB o MP'},
+      {type:'intruder', prompt:'TROVA L’INTRUSO: clicca sull’UNICA parola scritta in modo SBAGLIATO.', options:['GAMBERETTO','RIMBALZARE','CANPANILE','ZAMPOGNA'], ans:2, audio:'gamberetto, rimbalzare, campanile, zampogna', explain:'Si scrive CAMPANILE, con MP.'}
+    ]
+  },
+  {
+    icon:'⛸️', name:'LA PISTA DI GHIACCIO', topic:'SCI / SCE / SCIE / SCHI / SCHE', key:2,
+    story:'I pattinatori hanno lasciato scie luminose sul ghiaccio, ma alcune parole sono scivolate via. Riconosci i suoni dolci e duri!',
+    hint:'SCI e SCE hanno suono dolce; SCHI e SCHE hanno suono duro grazie all’H. Scienza, coscienza, fantascienza e usciere mantengono la I.',
+    q:[
+      {type:'choice', prompt:'Ascoltare la propria ... aiuta a fare scelte gentili.', options:['COSCENZA','COSCIENZA'], ans:1, audio:'coscienza'},
+      {type:'choice', prompt:'Ho ricevuto un libro di ... ambientato tra le stelle.', options:['FANTASCIENZA','FANTASCENZA'], ans:0, audio:'fantascienza'},
+      {type:'truefalse', prompt:'La parola evidenziata è scritta CORRETTAMENTE? "Nel museo abbiamo osservato lo <span class=\'highlight-word\'>SCHELETRO</span> di un mammut."', ans:true, audio:'scheletro', explain:'Esatto! SCHELETRO ha il suono duro SCHE.'},
+      {type:'intruder', prompt:'TROVA L’INTRUSO: clicca sull’UNICA parola scritta in modo SBAGLIATO.', options:['MASCHERA','DISCIPLINA','USCERE','COSCIENZA'], ans:2, audio:'maschera, disciplina, usciere, coscienza', explain:'Si scrive USCIERE, con SCIE.'},
+      {type:'choice', prompt:'Per lo spettacolo di Natale indosso una ... dorata.', options:['MASCERA','MASCHERA'], ans:1, audio:'maschera'}
+    ]
+  },
+  {
+    icon:'🕯️', name:'LA SERRA DELLE GHIRLANDE', topic:'C / G · SUONI DURI E DOLCI', key:5,
+    story:'Nella serra calda crescono agrifogli e stelle di Natale. Distingui con cura i suoni duri e dolci di C e G!',
+    hint:'L’H rende duro il suono di C e G davanti a E e I (ghirlanda, orchestra). La I rende dolce il suono davanti ad A, O, U (ghiacciaio, giostra).',
+    q:[
+      {type:'choice', prompt:'Quale parola contiene una G dal suono DURO?', options:['GIOSTRA','GHIRLANDA','GELATO'], ans:1, audio:'giostra, ghirlanda, gelato'},
+      {type:'choice', prompt:'Quale parola contiene una C dal suono DURO?', options:['ORCHESTRA','CINGUETTIO','CILIEGIO'], ans:0, audio:'orchestra, cinguettio, ciliegio'},
+      {type:'truefalse', prompt:'La parola evidenziata è scritta CORRETTAMENTE? "Dal grande <span class=\'highlight-word\'>GIACCIAIO</span> nasce un torrente."', ans:false, audio:'ghiacciaio', explain:'Si scrive GHIACCIAIO: serve l’H dopo la G per il suono duro.'},
+      {type:'choice', prompt:'Al mattino sento il ... dei pettirossi.', options:['CINGUETTIO','CHINGUETTIO'], ans:0, audio:'cinguettio'},
+      {type:'fill', prompt:'Scrivi la parola che manca (ascolta la voce):', prefix:'Uso il ', suffix:' per tracciare linee precise.', ans:'RIGHELLO', audio:'righello', placeholder:'Scrivi qui...'}
+    ]
+  },
+  {
+    icon:'🍪', name:'LA PASTICCERIA DELLE DOPPIE', topic:'DOPPIE IMPEGNATIVE', key:1,
+    story:'Il profumo di cannella avvolge la pasticceria! Pronuncia ogni parola lentamente e ascolta dove il suono si allunga.',
+    hint:'Se pronunci la parola scandendo bene le sillabe, sentirai quali consonanti restano più lunghe e vogliono il raddoppio.',
+    q:[
+      {type:'choice', prompt:'Ho gustato un delizioso ... alla nocciola.', options:['CIOCOLATINO','CIOCCOLATINO'], ans:1, audio:'cioccolatino'},
+      {type:'intruder', prompt:'TROVA L’INTRUSO: clicca sull’UNICA parola scritta in modo SBAGLIATO.', options:['CARROZZA','AVVENTURA','RAFREDDORE','PALLONCINO'], ans:2, audio:'carrozza, avventura, raffreddore, palloncino', explain:'Si scrive RAFFREDDORE, con due F e due D.'},
+      {type:'truefalse', prompt:'La parola evidenziata è scritta CORRETTAMENTE? "La slitta sembra una <span class=\'highlight-word\'>CARROZZA</span> incantata."', ans:true, audio:'carrozza', explain:'Benissimo! CARROZZA ha due R e due Z.'},
+      {type:'choice', prompt:'Nel presepe c’è un grande ... con le borse colorate.', options:['CAMMELLO','CAMMELO'], ans:0, audio:'cammello'},
+      {type:'fill', prompt:'Scrivi la parola intera correttamente (ascolta la voce):', prefix:'Ci aspetta una splendida ', suffix:' sulla neve!', ans:'AVVENTURA', audio:'avventura', placeholder:'Scrivi qui...'}
+    ]
+  },
+  {
+    icon:'🧩', name:'IL LABORATORIO DEGLI ELFI', topic:'DIVISIONE IN SILLABE', key:8,
+    story:'Gli elfi stanno impacchettando le sillabe una per una. Ricomponi le parole cliccando le tessere nell’ordine giusto!',
+    hint:'Le doppie si separano sempre; GN e GLI restano uniti nella stessa sillaba; la S seguita da consonante resta insieme alla sillaba che segue.',
+    q:[
+      {type:'syllables', prompt:'RICOMPONI LA PAROLA cliccando le sillabe nel giusto ordine:', target:['CA','MI','NET','TO'], bank:['NET','CA','TO','MI'], audio:'caminetto'},
+      {type:'syllables', prompt:'RICOMPONI LA PAROLA cliccando le sillabe nel giusto ordine:', target:['CA','STA','GNA'], bank:['GNA','CA','STA'], audio:'castagna'},
+      {type:'choice', prompt:'Scegli la divisione in sillabe CORRETTA di CONCHIGLIA.', options:['CON-CHIG-LIA','CON-CHI-GLIA'], ans:1, audio:'conchiglia'},
+      {type:'syllables', prompt:'RICOMPONI LA PAROLA cliccando le sillabe nel giusto ordine:', target:['AL','BE','REL','LO'], bank:['REL','AL','LO','BE'], audio:'alberello'},
+      {type:'choice', prompt:'Scegli la divisione in sillabe CORRETTA di STELLINA.', options:['STEL-LI-NA','STE-LLI-NA'], ans:0, audio:'stellina'}
+    ]
+  },
+  {
+    icon:'🎁', name:'L’UFFICIO DEI PACCHETTI PLURALI', topic:'CIA / GIA → CIE / GIE o CE / GE', key:4,
+    story:'Ogni dono raddoppia magicamente! Trasforma queste parole al plurale usando la regola giusta.',
+    hint:'Osserva la lettera prima di CIA o GIA: se è una VOCALE, la I resta (valigie, camicie); se è una CONSONANTE, la I cade (piogge, province).',
+    q:[
+      {type:'choice', prompt:'UNA VALIGIA → DUE ...', options:['VALIGE','VALIGIE'], ans:1, audio:'valigie'},
+      {type:'choice', prompt:'UNA PROVINCIA → DUE ...', options:['PROVINCE','PROVINCIE'], ans:0, audio:'province'},
+      {type:'truefalse', prompt:'Il plurale evidenziato è CORRETTO? "Le <span class=\'highlight-word\'>PIOGGIE</span> d’inverno sono fredde."', ans:false, audio:'piogge', explain:'Davanti a GIA c’è una consonante (G), quindi la I cade: PIOGGE.'},
+      {type:'fill', prompt:'Scrivi il plurale di UNA CAMICIA:', prefix:'DUE ', suffix:'', ans:'CAMICIE', audio:'camicie', placeholder:'Scrivi il plurale...'},
+      {type:'choice', prompt:'UNA SCHEGGIA DI GHIACCIO → TANTE ...', options:['SCHEGGIE','SCHEGGE'], ans:1, audio:'schegge'}
+    ]
+  },
+  {
+    icon:'🛷', name:'LA CASCATA DI CRISTALLO', topic:'QU / CU / CQU', key:0,
+    story:'Le acque gelate della cascata custodiscono la nona chiave. Scegli con attenzione tra QU, CU e CQU!',
+    hint:'ACQUA e le parole della sua famiglia (acquazzone, subacqueo, sciacquare, acquedotto) si scrivono con CQU. Anche NACQUE vuole CQU.',
+    q:[
+      {type:'choice', prompt:'Un improvviso ... ha rinfrescato l’aria.', options:['AQUAZZONE','ACQUAZZONE','ACUAZZONE'], ans:1, audio:'acquazzone'},
+      {type:'choice', prompt:'L’esploratore ... studia i fondali del mare.', options:['SUBACQUEO','SUBAQUEO','SUBACUEO'], ans:0, audio:'subacqueo'},
+      {type:'fill', prompt:'Completa scrivendo QU, CU oppure CQU:', prefix:'A', suffix:'EDOTTO (porta l’acqua in città)', ans:'CQU', audio:'acquedotto', placeholder:'QU, CU o CQU'},
+      {type:'intruder', prompt:'TROVA L’INTRUSO: clicca sull’UNICA parola scritta in modo SBAGLIATO.', options:['QUADRIFOGLIO','QUOTIDIANO','SCIAQUARE','NACQUE'], ans:2, audio:'quadrifoglio, quotidiano, sciacquare, nacque', explain:'Si scrive SCIACQUARE, con CQU.'},
+      {type:'choice', prompt:'In quella notte stellata ... una storia meravigliosa.', options:['NAQUE','NACUE','NACQUE'], ans:2, audio:'nacque'}
+    ]
+  },
+  {
+    icon:'🦉', name:'LA TORRE DELLE PAROLE CAPRICCIOSE', topic:'CU / QU · PAROLE CAPRICCIOSE', key:6,
+    story:'In cima alla torre, il gufo delle nevi custodisce le parole più furbe della lingua italiana. Supera l’ultima prova!',
+    hint:'Le parole capricciose si scrivono con CU anche se dopo la U c’è una vocale: circuito, cuoio, riscuotere, innocuo, cuocere, scuola, cuore, cuoco.',
+    q:[
+      {type:'choice', prompt:'Il trenino di Natale corre sul suo ... luminoso.', options:['CIRQUITO','CIRCUITO'], ans:1, audio:'circuito'},
+      {type:'truefalse', prompt:'La parola evidenziata è scritta CORRETTAMENTE? "Il gattino sulla neve è del tutto <span class=\'highlight-word\'>INNOQUO</span>."', ans:false, audio:'innocuo', explain:'Si scrive INNOCUO, con CU.'},
+      {type:'choice', prompt:'Gli stivali di Babbo Natale sono di morbido ...', options:['CUOIO','QUOIO'], ans:0, audio:'cuoio'},
+      {type:'fill', prompt:'Completa scrivendo CU oppure QU:', prefix:'RIS', suffix:'OTERE (ottenere un premio o un successo)', ans:'CU', audio:'riscuotere', placeholder:'CU o QU'},
+      {type:'intruder', prompt:'TROVA L’INTRUSO: clicca sull’UNICA parola scritta in modo SBAGLIATO.', options:['QUERCIA','CUOCERE','SQUOLA','CIRCUITO'], ans:2, audio:'quercia, cuocere, scuola, circuito', explain:'Si scrive SCUOLA, con CU!'}
+    ]
+  }
+];
+
+const STORAGE_KEY = 'villaggio_natale_ortografia_v1';
+let r=0, i=0, chosen=null, sylChosen=[], solved=false, earned=[], voiceOn=true, team='', mistakes=0, hints=0, usedHint=false, phase='start';
+
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      r, i, earned, team, mistakes, hints, phase, voiceOn, preferredVoice
+    }));
+  }catch(e){}
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return false;
+    const d = JSON.parse(raw);
+    if(!d || typeof d !== 'object') return false;
+    r = Number.isInteger(d.r) && d.r >= 0 && d.r < rooms.length ? d.r : 0;
+    i = Number.isInteger(d.i) && d.i >= 0 && d.i < rooms[r].q.length ? d.i : 0;
+    earned = Array.isArray(d.earned) ? d.earned : [];
+    team = typeof d.team === 'string' ? d.team : '';
+    mistakes = Number.isInteger(d.mistakes) ? d.mistakes : 0;
+    hints = Number.isInteger(d.hints) ? d.hints : 0;
+    phase = ['start','room','reward','vault','end'].includes(d.phase) ? d.phase : 'start';
+    if(typeof d.voiceOn === 'boolean') voiceOn = d.voiceOn;
+    if(typeof d.preferredVoice === 'string') preferredVoice = d.preferredVoice;
+    return true;
+  }catch(e){ return false; }
+}
+function clearState(){
+  try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+}
+function confirmRestart(){
+  if(phase === 'start' && earned.length === 0) return;
+  if(confirm('Vuoi davvero cancellare i progressi salvati e ricominciare dall’inizio?')){
+    restart();
+  }
+}
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let preferredVoice = '';
+
+function italianVoices(){
+  return ('speechSynthesis' in window ? speechSynthesis.getVoices() : [])
+    .filter(v => /^it(?:[-_]|$)/i.test(v.lang))
+    .sort((a,b) => voiceRank(b) - voiceRank(a));
+}
+function voiceRank(v){
+  let n = v.name.toLowerCase();
+  return (/natural|neural|premium|enhanced|migliorata/.test(n) ? 220 : 0)
+       + (/online|google italiano/.test(n) ? 110 : 0)
+       + (/elsa|isabella|federica|alice|paola|bianca|chiara|samantha|google italiano/.test(n) ? 35 : 0)
+       + (v.localService ? 1 : 0);
+}
+function refreshVoices(){
+  let el = $('voiceChoice');
+  if(!el) return;
+  let vs = italianVoices();
+  el.replaceChildren(new Option('Automatica: la più dolce e naturale disponibile', ''));
+  for(let v of vs) el.add(new Option(v.name, v.voiceURI));
+  el.value = preferredVoice;
+}
+function speak(t, force=false){
+  if(!('speechSynthesis' in window) || (!voiceOn && !force)) return;
+  let vs = italianVoices(), v = vs.find(v => v.voiceURI === preferredVoice) || vs[0];
+  if(!v){
+    if(force) alert('Nessuna voce italiana disponibile. Attiva una voce italiana nelle impostazioni del dispositivo e riprova.');
+    return;
+  }
+  speechSynthesis.cancel();
+  let u = new SpeechSynthesisUtterance(t);
+  u.lang = v.lang;
+  u.voice = v;
+  u.rate = 0.90;
+  u.pitch = 1.04;
+  u.volume = 1;
+  window.activeUtterance = u;
+  speechSynthesis.speak(u);
+}
+function sampleVoice(){
+  speak('Ciao, piccolo amico del Villaggio di Natale! Ascolta con calma queste parole. Meraviglia. Cioccolatino. Acquazzone. Circuito. Prenditi tutto il tempo che desideri, io ti accompagno passo dopo passo.', true);
+}
+function spokenLetters(t){
+  return t.replace(/\b(CQU|QU|CU|Q|GN|NI|GLI|LI|SCI|SCE|SCIE|SCHI|SCHE|CIA|GIA|CIE|GIE|CE|GE|MB|MP|P|B|M|H|I|U)\b/g, a => ({
+    CQU:'ci, qu lunga, u', QU:'qu lunga, u', CU:'ci, u', Q:'qu lunga',
+    GN:'gi, enne', NI:'enne, i', GLI:'gi, elle, i', LI:'elle, i',
+    SCI:'esse, ci, i', SCE:'esse, ci, e', SCIE:'esse, ci, i, e',
+    SCHI:'esse, ci, acca, i', SCHE:'esse, ci, acca, e',
+    CIA:'cia', GIA:'gia', CIE:'ci, i, e', GIE:'gi, i, e', CE:'ce', GE:'ge',
+    MB:'emme, bi', MP:'emme, pi', P:'pi', B:'bi', M:'emme', H:'acca', I:'i', U:'u'
+  }[a])).replace(/\b[A-ZÀÈÉÌÒÙ]{2,}\b/g, a => a.toLowerCase());
+}
+function readWord(){
+  if(phase === 'room'){
+    let q = rooms[r].q[i];
+    speak(q.audio + '.', true);
+  }
+}
+function narration(q){
+  if(q.type === 'choice') return 'Ascolta con attenzione. ' + q.audio + '. Leggi le opzioni sullo schermo e scegli la risposta scritta correttamente.';
+  if(q.type === 'intruder') return 'Caccia all’intruso! Ascolta le parole: ' + q.audio + '. Osservale bene sullo schermo e clicca sull’unica parola scritta in modo sbagliato.';
+  if(q.type === 'truefalse') return 'Vero o falso? Ascolta la parola: ' + q.audio + '. Guarda bene come è scritta nella frase e scegli se è corretta oppure da correggere.';
+  if(q.type === 'syllables') return 'Ricomponi le sillabe! Ascolta la parola: ' + q.audio + '. Clicca le tessere nell’ordine giusto per formarla.';
+  if(q.type === 'fill') return 'Ora prova a scrivere tu! Ascolta la parola: ' + q.audio + '. Completa lo spazio sullo schermo con calma.';
+  return 'Ascolta. ' + q.audio + '.';
+}
+function toggleVoice(){
+  voiceOn = !voiceOn;
+  saveState();
+  $('voice').textContent = voiceOn ? '🔊 VOCE: ATTIVA' : '🔇 VOCE: SPENTA';
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+  if(voiceOn) readCurrent();
+}
+function readCurrent(){
+  if(phase === 'start') speak('Benvenuto nel Villaggio Incantato di Natale! Le parole delle feste si sono nascoste tra la neve. Supera le dieci tappe, conquista le chiavi d’oro e apri il forziere di Babbo Natale. Quando sei pronto, iniziamo insieme!');
+  else if(phase === 'room'){
+    let x = rooms[r];
+    speak(spokenLetters(x.story) + ' ' + narration(x.q[i]));
+  }
+  else if(phase === 'reward') speak('Meraviglioso! Hai conquistato una nuova chiave d’oro. La slitta di Babbo Natale è sempre più vicina.');
+  else if(phase === 'vault') speak('Hai raccolto tutte le dieci chiavi! Inserisci le cifre nell’ordine delle tappe per aprire il forziere dei doni.');
+  else speak('Missione compiuta! Hai salvato tutte le parole del Villaggio di Natale!');
+}
+
+function map(){
+  $('map').innerHTML = rooms.map((x, j) => `
+    <div class="tile ${j < earned.length ? 'done' : j === r && phase === 'room' ? 'active' : ''}">
+      <b>${j < earned.length ? '🔑' : j === r && phase === 'room' ? x.icon : '❄️'}</b>
+      ${j + 1} · ${x.topic.split(' · ')[0].split(' → ')[0]}
+    </div>`).join('');
+  $('bar').style.width = (earned.length / rooms.length * 100) + '%';
+  $('progress').setAttribute('aria-valuenow', earned.length);
+  $('keys').textContent = 'CHIAVI D’ORO: ' + rooms.map((_, j) => earned[j] ?? '▢').join(' ');
+}
+
+function start(){
+  phase = 'start';
+  map();
+  $('screen').innerHTML = `
+    <div class="hero">🎄 🛷 🔐</div>
+    <h1>IL VILLAGGIO INCANTATO DELLE PAROLE</h1>
+    <p>Una bufera di neve ha mescolato le parole più preziose del Villaggio di Natale. Solo tu puoi ritrovarle e riportare la magia nelle feste!</p>
+    <div class="story">SUPERATE <strong>${rooms.length} TAPPE FESTIVE</strong> CON GIOCHI SEMPRE DIVERSI (SCELTA MULTIPLA, VERO O FALSO, TROVA L’INTRUSO, SILLABE E SCRITTURA), CONQUISTATE LE CHIAVI D’ORO E APRITE IL FORZIERE DI BABBO NATALE.</div>
+    <label for="team">IL TUO NOME (FACOLTATIVO)</label>
+    <input id="team" type="text" maxlength="50" placeholder="Scrivi il tuo nome">
+    <div class="actions">
+      <button class="festive-btn" onclick="begin()">INIZIA LA MISSIONE →</button>
+      <button class="secondary" onclick="readCurrent()">🔊 ASCOLTA LA GUIDA</button>
+    </div>
+    <p class="small">💡 Suggerimento: alla fine di ogni tappa puoi raccontare a voce alta quale regola ti ha guidato.</p>
+  `;
+}
+
+function begin(){
+  team = $('team').value.trim();
+  r = 0; i = 0; earned = []; mistakes = 0; hints = 0;
+  phase = 'room';
+  saveState();
+  renderRoom(true);
+}
+
+function typeLabel(t){
+  return {
+    choice:'⭐ SCELTA MULTIPLA',
+    intruder:'🔍 CACCIA ALL’INTRUSO',
+    truefalse:'⚖️ VERO O FALSO',
+    syllables:'🧩 RICOMPONI LE SILLABE',
+    fill:'✍️ COMPLETA SCRIVENDO'
+  }[t] || '⭐ PROVA';
+}
+
+function renderRoom(first=false, silent=false){
+  phase = 'room';
+  chosen = null;
+  sylChosen = [];
+  solved = false;
+  usedHint = false;
+  map();
+  let x = rooms[r], q = x.q[i];
+  let interactive = '';
+
+  if(q.type === 'choice' || q.type === 'intruder'){
+    interactive = `<div class="options" id="options">${q.options.map((a, j) => `<button class="choice" aria-pressed="false" onclick="pick(${j})">${a}</button>`).join('')}</div>`;
+  } else if(q.type === 'truefalse'){
+    interactive = `<div class="options" id="options">
+      <button class="choice" aria-pressed="false" onclick="pick(true)">✅ SÌ, È CORRETTA</button>
+      <button class="choice" aria-pressed="false" onclick="pick(false)">❌ NO, È DA CORREGGERE</button>
+    </div>`;
+  } else if(q.type === 'syllables'){
+    interactive = `
+      <div class="syllable-slot" id="sylSlot"><span class="small" style="color:#58786c">Clicca le sillabe qui sotto nell’ordine corretto...</span></div>
+      <div class="syllable-bank" id="sylBank">${q.bank.map((s, idx) => `<button class="syl-btn" id="sb_${idx}" onclick="pickSyl(${idx})">${s}</button>`).join('')}</div>
+      <button class="secondary" id="sylReset" onclick="resetSyl()">↺ RICOMINCIA LE SILLABE</button>
+    `;
+  } else if(q.type === 'fill'){
+    interactive = `
+      <div class="fill-row">
+        <span>${q.prefix}</span>
+        <input id="fillInput" class="fill-input" type="text" autocomplete="off" spellcheck="false" placeholder="${esc(q.placeholder || 'Scrivi...')}" oninput="onFillInput()" onkeydown="if(event.key==='Enter'&&!$('check').disabled)check()">
+        <span>${q.suffix}</span>
+      </div>
+    `;
+  }
+
+  $('screen').innerHTML = `
+    <div class="small">TAPPA ${r + 1} DI ${rooms.length} · PROVA ${i + 1} DI ${x.q.length}</div>
+    <h2>${x.icon} ${x.name}</h2>
+    <strong>${x.topic}</strong>
+    <div class="story">${x.story}</div>
+    <span class="badge">${typeLabel(q.type)}</span>
+    <h2 id="question">${q.prompt}</h2>
+    ${interactive}
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div id="hintbox" class="story hidden"></div>
+    <div class="actions">
+      <button id="check" class="festive-btn" onclick="check()" disabled>CONTROLLA</button>
+      <button class="secondary" onclick="hint()" id="hintbtn">💡 INDIZIO</button>
+      <button class="secondary" onclick="readWord()">🔊 ASCOLTA LA PAROLA</button>
+      <button class="secondary" onclick="readCurrent()">🔊 RIASCOLTA LA CONSEGNA</button>
+      <button id="next" class="hidden" onclick="next()">AVANTI →</button>
+    </div>
+  `;
+
+  if(q.type === 'fill'){
+    setTimeout(() => { const inp = $('fillInput'); if(inp) inp.focus(); }, 60);
+  }
+  if(!silent){
+    if(first) speak(spokenLetters(x.story) + ' ' + narration(q) + ' Prenditi tutto il tempo che ti serve, io sono qui con te.');
+    else speak(narration(q));
+  }
+}
+
+function pick(val){
+  if(solved) return;
+  chosen = val;
+  const q = rooms[r].q[i];
+  const btns = [...$('options').children];
+  btns.forEach((b, k) => {
+    const isSel = (q.type === 'truefalse') ? ((k === 0 && val === true) || (k === 1 && val === false)) : (k === val);
+    b.className = 'choice' + (isSel ? ' selected' : '');
+    b.setAttribute('aria-pressed', String(isSel));
+  });
+  $('check').disabled = false;
+  $('feedback').textContent = '';
+}
+
+function pickSyl(idx){
+  if(solved) return;
+  const q = rooms[r].q[i];
+  sylChosen.push({idx, text: q.bank[idx]});
+  $('sb_' + idx).classList.add('used');
+  renderSylSlot();
+  $('check').disabled = sylChosen.length !== q.target.length;
+  $('feedback').textContent = '';
+}
+
+function resetSyl(){
+  if(solved) return;
+  sylChosen = [];
+  const q = rooms[r].q[i];
+  q.bank.forEach((_, idx) => $('sb_' + idx).classList.remove('used'));
+  renderSylSlot();
+  $('check').disabled = true;
+  $('feedback').textContent = '';
+}
+
+function renderSylSlot(){
+  const slot = $('sylSlot');
+  if(sylChosen.length === 0){
+    slot.innerHTML = '<span class="small" style="color:#58786c">Clicca le sillabe qui sotto nell’ordine corretto...</span>';
+  } else {
+    slot.innerHTML = sylChosen.map(s => `<span class="syllable-pill">${s.text}</span>`).join('<span style="font-weight:bold;color:#4f7567">–</span>');
+  }
+}
+
+function onFillInput(){
+  if(solved) return;
+  const v = $('fillInput').value.trim();
+  $('check').disabled = v.length === 0;
+  $('feedback').textContent = '';
+}
+
+function check(){
+  if(solved) return;
+  const q = rooms[r].q[i];
+  let isRight = false;
+
+  if(q.type === 'choice' || q.type === 'intruder'){
+    if(chosen === null) return;
+    isRight = (chosen === q.ans);
+    if(isRight){
+      $('options').children[chosen].className = 'choice correct';
+      [...$('options').children].forEach(b => b.disabled = true);
+    } else {
+      $('options').children[chosen].className = 'choice wrong';
+    }
+  } else if(q.type === 'truefalse'){
+    if(chosen === null) return;
+    isRight = (chosen === q.ans);
+    const idx = chosen ? 0 : 1;
+    if(isRight){
+      $('options').children[idx].className = 'choice correct';
+      [...$('options').children].forEach(b => b.disabled = true);
+    } else {
+      $('options').children[idx].className = 'choice wrong';
+    }
+  } else if(q.type === 'syllables'){
+    const attempt = sylChosen.map(s => s.text).join('-');
+    const goal = q.target.join('-');
+    isRight = (attempt === goal);
+    if(isRight){
+      $('sylSlot').style.borderColor = '#267e46';
+      $('sylSlot').style.background = '#e4f7e6';
+      $('sylReset').disabled = true;
+    } else {
+      $('sylSlot').style.borderColor = '#c2522c';
+      $('sylSlot').style.background = '#fff0ea';
+    }
+  } else if(q.type === 'fill'){
+    const val = $('fillInput').value.trim().toUpperCase().replace(/\s+/g, '');
+    isRight = (val === q.ans.toUpperCase());
+    if(isRight){
+      $('fillInput').classList.add('correct');
+      $('fillInput').disabled = true;
+    } else {
+      $('fillInput').classList.add('wrong');
+      setTimeout(() => $('fillInput').classList.remove('wrong'), 900);
+    }
+  }
+
+  if(isRight){
+    solved = true;
+    const extra = q.explain ? ' ' + q.explain : '';
+    $('feedback').textContent = '✓ BRAVISSIMO! RISPOSTA CORRETTA.' + extra;
+    $('check').disabled = true;
+    $('next').classList.remove('hidden');
+    $('next').focus();
+    const praise = [
+      'Che bel lavoro! Hai ragionato con tanta cura.',
+      'Meraviglioso! Continua così, con serenità e attenzione.',
+      'Bravissimo! Un altro passo luminoso verso il forziere di Natale.'
+    ][i % 3];
+    speak(praise + (q.explain ? ' ' + spokenLetters(q.explain) : ''));
+  } else {
+    mistakes++;
+    saveState();
+    $('feedback').textContent = q.type === 'syllables'
+      ? 'NON ANCORA! PREMI "RICOMINCIA LE SILLABE" E PROVA UN ALTRO ORDINE.'
+      : 'NON ANCORA! RILEGGI CON CALMA E PROVA DI NUOVO.';
+    if(q.type !== 'fill') $('check').disabled = true;
+    speak('Mmm, questa parola nasconde ancora un piccolo segreto. Nessuna fretta. Ascolta di nuovo la parola, oppure chiedimi un indizio. Sono qui per aiutarti.');
+  }
+}
+
+function hint(){
+  if(!usedHint){ hints++; usedHint = true; saveState(); }
+  let h = rooms[r].hint;
+  $('hintbox').textContent = '💡 ' + h;
+  $('hintbox').classList.remove('hidden');
+  speak(spokenLetters(h));
+}
+
+function next(){
+  if(!solved) return;
+  i++;
+  if(i < rooms[r].q.length){ saveState(); renderRoom(); return; }
+  earned.push(rooms[r].key);
+  phase = 'reward';
+  saveState();
+  renderReward();
+}
+function renderReward(silent=false){
+  phase = 'reward';
+  map();
+  $('screen').innerHTML = `
+    <div class="hero">🔓 ✨ 🔑</div>
+    <h2>TAPPA SUPERATA!</h2>
+    <p>HAI CONQUISTATO LA CHIAVE D’ORO NUMERO <strong style="font-size:44px;color:var(--cranberry)">${earned.at(-1)}</strong>.</p>
+    <div class="story">Prima di proseguire verso la prossima tappa, racconta a voce alta (o a un familiare) quale regola ortografica ti ha aiutato di più.</div>
+    <button class="festive-btn" onclick="advance()">${r === rooms.length - 1 ? 'VAI AL FORZIERE DI BABBO NATALE' : 'APRI LA PROSSIMA TAPPA'} →</button>
+  `;
+  if(!silent) speak('Fantastico! Hai conquistato la chiave d’oro numero ' + earned.at(-1) + '. Prima di andare avanti, racconta quale regola ti ha aiutato. Che gioia vederti ragionare così bene!');
+}
+
+function advance(){
+  r++; i = 0;
+  if(r < rooms.length){ phase = 'room'; saveState(); renderRoom(true); }
+  else { phase = 'vault'; saveState(); vault(); }
+}
+
+function vault(silent=false){
+  phase = 'vault';
+  map();
+  $('screen').innerHTML = `
+    <div class="hero">🗝️ 🎁 🛷</div>
+    <h2>IL FORZIERE DI BABBO NATALE</h2>
+    <p>INSERISCI LE ${rooms.length} CIFRE DELLE CHIAVI D’ORO NELL’ORDINE DELLE TAPPE.</p>
+    <label for="code">CODICE SEGRETO DI NATALE</label>
+    <input id="code" type="text" inputmode="numeric" maxlength="${rooms.length}" autocomplete="off" placeholder="Inserisci le ${rooms.length} cifre">
+    <div class="actions">
+      <button class="festive-btn" onclick="unlock()">APRI IL FORZIERE ✨</button>
+      <button class="secondary" onclick="readCurrent()">🔊 ASCOLTA</button>
+    </div>
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+  `;
+  if(!silent) speak('Ci sei quasi! Hai raccolto tutte le dieci chiavi d’oro. Inserisci le cifre nell’ordine delle tappe per aprire il forziere di Babbo Natale!');
+}
+
+function unlock(){
+  if($('code').value.trim() !== earned.join('')){
+    $('feedback').textContent = 'CONTROLLA L’ORDINE DELLE CHIAVI D’ORO IN ALTO E RIPROVA.';
+    speak('Controlla con calma le chiavi una per una. Sei a un passo dal traguardo!');
+    return;
+  }
+  phase = 'end';
+  saveState();
+  renderEnd(false);
+}
+function renderEnd(silent=false){
+  phase = 'end';
+  map();
+  $('screen').innerHTML = `
+    <div class="hero">🏆 🎄 ⭐</div>
+    <h2>MISSIONE DI NATALE COMPIUTA!</h2>
+    <p><strong>${esc(team || 'ESPLORATORE DEL VILLAGGIO DI NATALE')}</strong>, HAI SALVATO TUTTE LE PAROLE!</p>
+    <p>${rooms.length} TAPPE SUPERATE · ${rooms.length} CHIAVI D’ORO CONQUISTATE</p>
+    <div class="story">
+      <strong>MI VALUTO</strong>
+      <label>HO SPIEGATO LE REGOLE A VOCE ALTA.
+        <select><option>SCELGO</option><option>DA SOLO</option><option>CON QUALCHE AIUTO</option><option>DEVO ALLENARMI</option></select>
+      </label>
+      <label>HO AFFRONTATO PAROLE PIÙ DIFFICILI CON CALMA.
+        <select><option>SCELGO</option><option>DA SOLO</option><option>CON QUALCHE AIUTO</option><option>DEVO ALLENARMI</option></select>
+      </label>
+      <label>HO SAPUTO RIPROVARE QUANDO HO SBAGLIATO.
+        <select><option>SCELGO</option><option>DA SOLO</option><option>CON QUALCHE AIUTO</option><option>DEVO ALLENARMI</option></select>
+      </label>
+      <label>QUALE PAROLA NUOVA RICORDO MEGLIO? <input type="text" placeholder="Scrivi la tua parola preferita"></label>
+    </div>
+    <details>
+      <summary>RIEPILOGO PER L’INSEGNANTE</summary>
+      <p>Tentativi da correggere: ${mistakes}. Indizi consultati: ${hints}. (Nessuna penalità: sbagliare fa parte dell’imparare.)</p>
+    </details>
+    <div class="actions">
+      <button class="festive-btn" onclick="window.print()">🖨️ STAMPA IL DIPLOMA</button>
+      <button class="secondary" onclick="restart()">🔄 NUOVA MISSIONE</button>
+    </div>
+  `;
+  if(!silent) speak('Missione compiuta! Hai salvato tutte le parole del Villaggio di Natale. Il dono più bello non è dentro il forziere: è tutto quello che hai imparato con calma e curiosità. Bravissimo, e buone feste!');
+}
+
+function restart(){
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+  clearState();
+  r = 0; i = 0; earned = []; mistakes = 0; hints = 0; team = ''; phase = 'start';
+  start();
+}
+
+function boot(){
+  const restored = loadState();
+  $('voice').textContent = voiceOn ? '🔊 VOCE: ATTIVA' : '🔇 VOCE: SPENTA';
+  if(restored && phase !== 'start'){
+    if(phase === 'room') renderRoom(false, true);
+    else if(phase === 'reward') renderReward(true);
+    else if(phase === 'vault') vault(true);
+    else if(phase === 'end') renderEnd(true);
+    else start();
+  } else {
+    start();
+  }
+}
+boot();
+refreshVoices();
+if('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', refreshVoices);
+if(!('speechSynthesis' in window)){
+  $('voice').disabled = true;
+  $('voice').textContent = 'VOCE NON DISPONIBILE';
+}
+</script>
+</body>
+</html>
